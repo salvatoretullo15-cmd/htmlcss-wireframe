@@ -1,0 +1,323 @@
+/* Importazione font pixelati in stile Game Boy Advance */
+@import url('https://googleapis.com');
+
+:root {
+    --bg-screen: #1b2838;        /* Sfondo scuro stile schermata cartuccia/fusione */
+    --box-bg: #f8f4e3;           /* Sfondo pergamena chiaro dei box di dialogo */
+    --box-alt: #e3ece8;          /* Sfondo secondario verde acqua tenue */
+    --border-dark: #181818;      /* Nero pixel netto */
+    --accent-crimson: #d62828;   /* Rosso Pokémon / Fusione A */
+    --accent-cobalt: #2b59c3;    /* Blu Cobalto / Fusione B */
+    --accent-emerald: #2a9d8f;   /* Verde Smeraldo / HP Bar */
+    --accent-gold: #f4a261;      /* Oro / Esperienza */
+    --text-main: #181818;
+}
+
+/* Reset e impostazioni base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: var(--bg-screen);
+    background-image: 
+        radial-gradient(#2a3f5a 2px, transparent 2px),
+        radial-gradient(#2a3f5a 2px, var(--bg-screen) 2px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    font-family: 'VT323', monospace;
+    font-size: 1.45rem;
+    line-height: 1.4;
+    color: var(--text-main);
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+/* Effetto cornice ROM Hack su Header, Main e Footer */
+header, main > div, footer > div {
+    background-color: var(--box-bg);
+    border: 4px solid var(--border-dark);
+    outline: 4px solid #ffffff;
+    outline-offset: -8px;
+    box-shadow: 8px 8px 0px var(--border-dark);
+    padding: 28px;
+    margin-bottom: 32px;
+    position: relative;
+}
+
+/* Barra superiore stile "ROM HACK EDITION" generata via CSS */
+header::before {
+    content: "▶ ROM HACK v2.6 // DEVFEST INFINITE FUSION EDITION";
+    display: block;
+    background-color: var(--accent-cobalt);
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.65rem;
+    padding: 10px 14px;
+    margin: -28px -28px 24px -28px;
+    border-bottom: 4px solid var(--border-dark);
+    letter-spacing: 1px;
+}
+
+/* Titoli pixelati */
+h1, h2, h3 {
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: var(--accent-crimson);
+    text-shadow: 3px 3px 0px var(--border-dark);
+    margin-bottom: 12px;
+    animation: titlePulse 2s steps(2, end) infinite;
+}
+
+header > p:first-of-type {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-cobalt);
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 1.1rem;
+    background-color: var(--border-dark);
+    color: #ffffff;
+    padding: 10px 14px;
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0px var(--accent-crimson);
+}
+
+h3 {
+    font-size: 0.85rem;
+    color: var(--accent-cobalt);
+    border-bottom: 3px dashed var(--border-dark);
+    padding-bottom: 6px;
+    margin-top: 24px;
+}
+
+/* Galleria immagini in Header e Footer */
+header > div:first-of-type,
+footer > div {
+    text-align: center;
+}
+
+img {
+    border: 4px solid var(--border-dark);
+    background-color: #ffffff;
+    padding: 4px;
+    box-shadow: 4px 4px 0px var(--accent-cobalt);
+    margin: 6px;
+    transition: transform 0.1s steps(2);
+    image-rendering: pixelated;
+}
+
+img:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px var(--accent-crimson);
+}
+
+/* Box descrizione data evento nell'Header */
+header > div:last-of-type {
+    background-color: var(--box-alt);
+    border: 3px solid var(--border-dark);
+    padding: 18px;
+    margin-top: 20px;
+    position: relative;
+}
+
+header > div:last-of-type::after {
+    content: "▼";
+    position: absolute;
+    bottom: 8px;
+    right: 14px;
+    color: var(--accent-crimson);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    animation: bounceArrow 0.8s steps(2, end) infinite;
+}
+
+/* Divisori <hr> in stile Pixel Art */
+hr {
+    border: none;
+    height: 8px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--accent-crimson) 0px,
+        var(--accent-crimson) 16px,
+        var(--border-dark) 16px,
+        var(--border-dark) 20px,
+        var(--accent-cobalt) 20px,
+        var(--accent-cobalt) 36px,
+        var(--border-dark) 36px,
+        var(--border-dark) 40px
+    );
+    margin: 28px 0;
+}
+
+/* Tabelle (Programma e Budget) stile Schermata Statistiche / Zaino */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #ffffff;
+    border: 4px solid var(--border-dark);
+}
+
+th {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    background-color: var(--accent-cobalt);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 12px;
+    border: 3px solid var(--border-dark);
+}
+
+td {
+    padding: 12px;
+    border: 3px solid var(--border-dark);
+    font-size: 1.4rem;
+}
+
+tr {
+    transition: background-color 0.1s steps(1);
+}
+
+tbody tr:hover,
+table tr:not(:first-child):hover {
+    background-color: #fff3b0;
+}
+
+table tr:not(:first-child):hover td:first-child::before {
+    content: "▶ ";
+    color: var(--accent-crimson);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+}
+
+/* Riga Totale nel Budget (seconda tabella) */
+main > div:nth-of-type(3) tr:last-child {
+    background-color: var(--box-alt);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+}
+
+main > div:nth-of-type(3) tr:last-child th {
+    background-color: var(--accent-emerald);
+}
+
+main > div:nth-of-type(3) td:last-child::after {
+    content: " ₽"; /* Simbolo Pokédollari */
+    font-weight: bold;
+    color: var(--accent-crimson);
+}
+
+/* Liste (Checklist e Informazioni utili) stile Menu di Gioco */
+ul {
+    list-style: none;
+    padding-left: 8px;
+}
+
+li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.08s steps(1);
+}
+
+li::before {
+    content: "▪ ";
+    color: var(--accent-cobalt);
+    margin-right: 8px;
+}
+
+li:hover {
+    background-color: #ffffff;
+    border: 2px solid var(--border-dark);
+    transform: translateX(6px);
+}
+
+li:hover::before {
+    content: "▶ ";
+    color: var(--accent-crimson);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+}
+
+li:active {
+    transform: translate(6px, 2px);
+}
+
+/* Link stile Pulsante GBA */
+a {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: var(--accent-crimson);
+    padding: 8px 14px;
+    border: 3px solid var(--border-dark);
+    box-shadow: 4px 4px 0px var(--border-dark);
+    transition: transform 0.05s steps(1);
+}
+
+a:hover {
+    background-color: var(--accent-cobalt);
+}
+
+a:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px var(--border-dark);
+}
+
+/* Crediti nel Footer */
+footer > div > div {
+    background-color: var(--border-dark);
+    color: #a8dadc;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 1.25rem;
+}
+
+footer > div > div p {
+    margin: 4px 0;
+}
+
+/* Animazioni Retro */
+@keyframes titlePulse {
+    0%, 100% { color: var(--accent-crimson); }
+    50% { color: var(--accent-cobalt); }
+}
+
+@keyframes bounceArrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
+/* Responsive per smartphone */
+@media (max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+    h1 {
+        font-size: 1.2rem;
+    }
+    img {
+        width: 90% !important;
+        display: block;
+        margin: 12px auto;
+    }
+    th, td {
+        padding: 8px 6px;
+        font-size: 1.2rem;
+    }
+}
